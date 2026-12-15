@@ -17,6 +17,35 @@ Ce TP met en place une application Java utilisant Hibernate et MySQL pour gérer
 - Un IDE Java (IntelliJ IDEA, Eclipse ou NetBeans).
 - Un serveur MySQL opérationnel.
 
+## Projet prêt à exécuter
+
+L'implémentation est organisée selon la structure Maven :
+
+```text
+src/main/java/dao/          Interface générique et DAO Salle/Machine
+src/main/java/entities/     Entités JPA et association Salle-Machine
+src/main/java/services/     Services de persistance
+src/main/java/util/         Initialisation de la SessionFactory
+src/main/resources/         Configuration Hibernate pour MySQL
+src/test/java/              Tests CRUD et recherche HQL
+src/test/resources/         Configuration H2 isolée pour les tests
+```
+
+Les tests utilisent une base H2 en mémoire : ils ne nécessitent donc pas de serveur MySQL. Lancez-les avec :
+
+```bash
+mvn test
+```
+
+### Preuve d'exécution
+
+Résultat de `mvn clean test` : **2 tests, 0 échec, BUILD SUCCESS**. La sortie complète, avec les requêtes SQL générées par Hibernate (INSERT, SELECT, UPDATE, DELETE et la requête HQL `findByMarque`), est dans [`docs/execution-tests.txt`](docs/execution-tests.txt). Les tests sont aussi relancés automatiquement par GitHub Actions à chaque push (onglet *Actions*).
+
+- `salleSupportsCreateReadUpdateAndDelete` : CRUD complet sur `Salle`.
+- `machineCrudRelationshipAndBrandSearchWork` : CRUD sur `Machine`, association `Salle`–`Machine` et recherche HQL par marque.
+
+Pour lancer `test.MainTest` contre MySQL, créez la base `db_tp_hibernate` et adaptez les paramètres de connexion dans `src/main/resources/hibernate.cfg.xml`. Vous pouvez aussi définir `HIBERNATE_DB_URL`, `HIBERNATE_DB_USERNAME` et `HIBERNATE_DB_PASSWORD` dans l'environnement; ces variables remplacent les paramètres correspondants du fichier.
+
 ## 1. Dépendances Maven
 
 Ajoutez ces dépendances à la section `<dependencies>` de `pom.xml` :
